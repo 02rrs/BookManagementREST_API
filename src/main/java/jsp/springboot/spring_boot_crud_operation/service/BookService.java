@@ -24,6 +24,7 @@ public class BookService {
 		response.setStatusCode(HttpStatus.CREATED.value());
 		response.setMessage("Book Data Added Successfully");
 		response.setData(bookDao.saveBook(book));
+		System.out.println("Book data Added");
 		
 		return new ResponseEntity<ResponseStructure<Book>>(response, HttpStatus.CREATED);
 		
