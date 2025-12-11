@@ -8,6 +8,7 @@ import org.springframework.data.domain.Page;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 
 import jsp.springboot.spring_boot_crud_operation.dao.BookDao;
 import jsp.springboot.spring_boot_crud_operation.dto.ResponseStructure;
@@ -39,6 +40,7 @@ public class BookService {
 		return new ResponseEntity<ResponseStructure<List<Book>>>(response,HttpStatus.CREATED);
 	}
 	
+	@Transactional
 	public ResponseEntity<ResponseStructure<List<Book>>> getAllBook(){
 		ResponseStructure<List<Book>> response=new ResponseStructure<List<Book>>();
 		response.setStatusCode(HttpStatus.OK.value());

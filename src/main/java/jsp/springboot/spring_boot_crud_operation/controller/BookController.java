@@ -46,6 +46,7 @@ public class BookController {
 	
 	@GetMapping
 	public ResponseEntity<ResponseStructure<List<Book>>> getAllBook(){
+		System.out.println("Book result fetched");
 		return bookService.getAllBook();
 	}
 	
